@@ -14,7 +14,16 @@ const envSchema = z.object({
   LOG_LEVEL: z
     .enum(["fatal", "error", "warn", "info", "debug", "trace", "silent"])
     .optional(),
-  CLIENT_URL: z.string().min(1),
+  // Comma-separated list of browser origins allowed to call the API
+  CLIENT_URL: z
+    .string()
+    .min(1)
+    .transform((value) =>
+      value
+        .split(",")
+        .map((origin) => origin.trim().replace(/\/$/, ""))
+        .filter(Boolean),
+    ),
 
   MONGO_URI: z.string().min(1),
   DB_NAME: z.string().min(1).default("portfolio"),

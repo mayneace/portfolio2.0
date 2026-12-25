@@ -7,10 +7,12 @@ import { env } from "./config/keys.js";
 import {
   appErrorHandler,
   createExpressLogger,
+  ErrorResponse,
   notFoundRoutes,
 } from "./middleware/error.middleware.js";
 import { apiRateLimiter } from "./middleware/rateLimiter.js";
 import contactRoute from "./routes/contact.route.js";
+import projectsRoute from "./routes/projects.route.js";
 
 declare global {
   namespace Express {
@@ -30,25 +32,26 @@ app.set("trust proxy", 1);
 app.use(helmet());
 
 //cors configuration
-const allowedOrigins: string[] = [
-  env.CLIENT_URL,
-  "http://localhost:5173",
-  "http://127.0.0.1:5173",
-].filter(Boolean) as string[];
+// CLIENT_URL is a comma-separated list in .env, parsed into an array by keys.ts
+const allowedOrigins: string[] = env.CLIENT_URL;
 
 const corsOptions: cors.CorsOptions = {
   origin: (origin, callback) => {
     if (!origin || allowedOrigins.includes(origin)) {
       callback(null, true);
     } else {
-      callback(new Error("Not allowed by CORS"));
+      callback(new ErrorResponse("Not allowed by CORS", 403));
     }
   },
   credentials: true,
-  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  methods: ["GET", "POST"],
   allowedHeaders: ["Content-Type"],
   optionsSuccessStatus: 200,
 };
+
+// Must be registered before the routes (and before the rate limiter) so
+// preflight requests are answered and every response carries the CORS headers.
+app.use(cors(corsOptions));
 
 app.use(compression());
 app.use(createExpressLogger());
@@ -69,19 +72,18 @@ app.get("/health", (_req, res) => {
 
 // Used by hosting platforms and uptime pingers
 app.get("/health", (req: Request, res: Response) => {
-  res
-    .status(200)
-    .json({
-      status: "success",
-      message: "Server is running",
-      environment: env.NODE_ENV,
-      timeStamp: req.requestTime,
-      uptime: process.uptime(),
-    });
+  res.status(200).json({
+    status: "success",
+    message: "Server is running",
+    environment: env.NODE_ENV,
+    timeStamp: req.requestTime,
+    uptime: process.uptime(),
+  });
 });
 
 app.use("/api", apiRateLimiter);
 app.use("/api/contact", contactRoute);
+app.use("/api/projects", projectsRoute);
 
 app.use(notFoundRoutes);
 app.use(appErrorHandler);
