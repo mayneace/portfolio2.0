@@ -33,42 +33,42 @@ export default function About() {
         summary
       </p>
 
-      <h2 className="font-sans text-[clamp(2.85rem,6.5vw,3.5rem)]  text-pretty text-3xl font-black tracking-tighter text-foreground lg:text-5xl xl:text-6xl">
+      <h2 className="font-sans text-[clamp(2.85rem,6.5vw,3.5rem)] text-pretty text-3xl font-black tracking-tighter text-foreground lg:text-center lg:text-5xl xl:text-6xl">
         About me
       </h2>
-      <figure className="mt-6 w-full overflow-hidden rounded-4xl border border-primary/35 bg-sky-50 shadow-2xl shadow-primary/30">
-        <img
-          src={aboutMe}
-          alt="Illustration of a developer workstation"
-          loading="lazy"
-          decoding="async"
-          className="block h-auto w-full"
+      <div className="lg:grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-x-12 lg:gap-y-8">
+        <figure className="mt-6 w-full overflow-hidden rounded-4xl border border-primary/35 bg-sky-50 shadow-2xl shadow-primary/30 lg:mt-0">
+          <img
+            src={aboutMe}
+            alt="Adebayo Moses at a workstation with code on the monitor"
+            loading="lazy"
+            decoding="async"
+            className="block h-auto w-full"
+          />
+        </figure>
+        <div className="mt-6 space-y-4 text-pretty text-center text-base leading-relaxed tracking-tight text-gray-500 sm:text-lg lg:mx-0 lg:mt-0 lg:text-left">
+          {profile.about.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+        <Letsworktogether
+          variant="outline"
+          className="py-0 lg:col-span-2 lg:justify-self-center"
         />
-      </figure>
-      <div className="mt-6 space-y-4 text-pretty text-center text-base leading-relaxed tracking-tight text-gray-500 sm:text-lg lg:mx-0 lg:text-left">
-        {profile.about.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
       </div>
 
-      <Letsworktogether variant="outline" className="py-0" />
-
-      {/* <h3 className="mt-10 font-sans text-md font-bold text-foreground">
-        Tech Stack
-      </h3> */}
       <div className="mt-4">
-        {/* <button
+        <button
           type="button"
           aria-pressed={isTechStackPaused}
           onClick={toggleTechStackAnimation}
           className="mb-2 rounded-md px-2 py-1 text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary"
         >
-          {isTechStackPaused ? "Resume carousel" : "Pause carousel"}
-        </button> */}
+          {isTechStackPaused ? "Resume skills animation" : "Pause skills animation"}
+        </button>
         <div
-          onClick={toggleTechStackAnimation}
-          className="cursor-pointer overflow-hidden"
-          title="Click to pause or resume the carousel"
+          className="overflow-hidden"
+          aria-label="Technology skills"
         >
           <div
             className="tech-stack-track flex w-max"

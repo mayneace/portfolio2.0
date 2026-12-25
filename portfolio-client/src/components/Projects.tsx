@@ -91,6 +91,7 @@ function ProjectCard({
               render={
                 <a href={project.liveUrl} target="_blank" rel="noreferrer" />
               }
+              nativeButton={false}
               variant="default"
               size="lg"
             >

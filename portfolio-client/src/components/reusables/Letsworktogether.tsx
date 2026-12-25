@@ -23,6 +23,7 @@ export default function Letsworktogether({
     >
       <Button
         render={<a href="#contact" />}
+        nativeButton={false}
         variant={variant}
         size="lg"
         className="rounded-full px-5 py-6 font-bold"

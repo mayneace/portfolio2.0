@@ -10,7 +10,7 @@ import { skillCategories } from "@/data/skills";
 
 export default function Skills() {
   return (
-    <section id="skil`ls" className="flex min-h-[calc(100svh-4.5rem)] flex-col justify-center bg-[#F6F5F1]/40 px-5 py-16 text-[#18252D] sm:px-[clamp(1rem,11.46vw,200px)] sm:py-20">
+    <section id="skills" className="flex min-h-[calc(100svh-4.5rem)] flex-col justify-center bg-[#F6F5F1]/40 px-5 py-16 text-[#18252D] sm:px-[clamp(1rem,11.46vw,200px)] sm:py-20">
       <p className="mb-5 flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-primary/20">
         <span aria-hidden="true" className="size-2 rounded-full bg-primary/20" />
         Tech

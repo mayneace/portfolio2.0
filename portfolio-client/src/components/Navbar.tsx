@@ -1,16 +1,11 @@
-import { Button, buttonVariants } from "@/components/ui/button";
-// import { profile } from "@/data/profile";
+import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button-variants";
 import { useEffect, useRef, useState, type TouchEvent } from "react";
-import { GitBranch, Mail, Phone } from "lucide-react";
+import SocialLinks from "./reusables/SocialLinks";
+import { socialLinks } from "./reusables/social-links";
 
 const logo =
   "https://res.cloudinary.com/dqe0pt9kn/image/upload/v1797616433/3dlogo.png";
-
-interface SocialLink {
-  icon: React.ReactNode;
-  name: string;
-  href: string;
-}
 
 const links = [
   { href: "#projects", label: "Projects" },
@@ -19,30 +14,12 @@ const links = [
   { href: "#contact", label: "Contact" },
 ];
 
-const socials: SocialLink[] = [
-  {
-    name: "Mail",
-    icon: <Mail className="size-6 text-destructive" aria-hidden="true" />,
-    href: "mailto:mosesadebayour@gmail.com",
-  },
-  {
-    name: "Github",
-    icon: <GitBranch className="size-6 text-primary" aria-hidden="true" />,
-    href: "https://github.com/mayneace",
-  },
-  {
-    name: "Whatsapp",
-    icon: <Phone className="size-6 text-emerald-500" aria-hidden="true" />,
-    href: "https://wa.me/2348172621849",
-  },
-];
-
-const whatsapp = socials.find((social) =>
+const whatsapp = socialLinks.find((social) =>
   social.href.startsWith("https://wa.me/"),
 );
 
 const MENU_ID = "mobile-menu";
-const glassSurface = "bg-[#F1F5F8]/5 backdrop-blur-lg";
+const glassSurface = "bg-[#F1F5F8]/90 backdrop-blur-lg";
 
 // The two stripes of the hamburger. They slide together, then rotate into an X.
 const stripe =
@@ -189,7 +166,7 @@ export default function Navbar() {
           open ? "visible translate-x-0" : "invisible translate-x-full"
         }`}
       >
-        <div aria-label="Mobile" className="flex flex-col gap-3">
+        <nav aria-label="Mobile menu" className="flex flex-col gap-3">
           <p className="text-end pr-5 pt-2 text-xs text-ring">Menu</p>
           {links.map((link) => (
             <a
@@ -205,31 +182,16 @@ export default function Navbar() {
               {link.label}
             </a>
           ))}
-        </div>
+        </nav>
 
         {/* socials */}
-        <div className="flex flex-col gap-6">
+        <div>
           <p className="text-end pr-5 pt-2 text-xs text-ring">Socials</p>
-          {socials.map((social) => {
-            const isMail = social.href.startsWith("mailto:");
-
-            return (
-              <a
-                key={social.name}
-                href={social.href}
-                target={isMail ? undefined : "_blank"}
-                rel={isMail ? undefined : "noreferrer"}
-                className={buttonVariants({
-                  variant: "ghost",
-                  size: "lg",
-                  className: "justify-end gap-3 text-base",
-                })}
-              >
-                {social.name}
-                {social.icon}
-              </a>
-            );
-          })}
+          <SocialLinks
+            className="items-end gap-6"
+            linkClassName="justify-end gap-3 text-base"
+            iconClassName="size-5"
+          />
         </div>
       </div>
     </header>
